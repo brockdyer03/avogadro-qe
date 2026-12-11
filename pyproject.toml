@@ -1,0 +1,67 @@
+[project]
+name = "avogadro-qe-generator"
+version = "0.1.0"
+description = "Avogadro 2 input generator plugin for Quantum ESPRESSO inputs."
+readme = "README.md"
+authors = [
+    { name = "brockdyer03", email = "brockdyer03@gmail.com" },
+]
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.5",
+    "quadrupole>=0.5.0",
+    "spglib>=2.8.0",
+]
+
+[project.scripts]
+avogadro-qe-generator = "avogadro_qe_generator:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.avogadro]
+minimum-avogadro-version = "2.2"
+
+[[tool.avogadro.input-generators]]
+identifier = "quantum_espresso"
+program-name = "Quantum ESPRESSO"
+input-format = "cjson"
+support.molecular = false
+support.periodic = true
+user-options = "dynamic"
+highlight-styles = "src/avogadro_qe_generator/syntax.toml"
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["win-64", "win-arm64", "linux-64", "linux-aarch64", "osx-64", "osx-arm64"]
+
+[tool.pixi.pypi-dependencies]
+avogadro_qe_generator = { path = ".", editable = true }
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+
+target-version = "py313"
+
+[tool.ruff.lint]
+extend-select = [
+    "S",
+    "I",
+    "FBT",
+    "A",
+    "W",
+    "B905", # zip without explicit `strict` argument.
+]
+allowed-confusables = [
+    "α",
+    "γ",
+    "ρ",
+    "σ",
+]
